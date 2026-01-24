@@ -51,7 +51,7 @@ export default function BiographyClient() {
 
                             <div className="pl-6 border-l-4 border-orange-500 py-2 my-8 bg-orange-50 rounded-r-lg">
                                 <p className="text-gray-900 font-medium italic">
-                                    "Esta herencia no es para Daza un título simbólico, sino una exigencia ética: estar a la altura de una ciudad que siempre fue motor del país."
+                                    &quot;Esta herencia no es para Daza un título simbólico, sino una exigencia ética: estar a la altura de una ciudad que siempre fue motor del país.&quot;
                                 </p>
                             </div>
 
@@ -75,7 +75,7 @@ export default function BiographyClient() {
 
                             <div className="pt-6">
                                 <p className="font-bold text-xl text-gray-900 mb-4">
-                                    "Para Daza, gobernar Cochabamba no es administrar la inercia, sino ordenar el futuro."
+                                    &quot;Para Daza, gobernar Cochabamba no es administrar la inercia, sino ordenar el futuro.&quot;
                                 </p>
                                 <p>
                                     Crear condiciones para que la ciudad vuelva a producir, atraer talento e inversión, y garantizar bienestar real a las familias cochabambinas, empezando por las generaciones que vienen.
