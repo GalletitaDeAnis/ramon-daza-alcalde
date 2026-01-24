@@ -5,7 +5,7 @@ import Hero from "./components/Hero";
 import ClimaPerfecto from "./components/ClimaPerfecto";
 import BioSummary from "./components/BioSummary";
 import Footer from "./components/Footer";
-
+import NewsCarousel from "./components/NewsCarousel";
 export const metadata: Metadata = {
   title: "Ramón Daza | Alcalde Cochabamba 2026 - Clima Perfecto",
   description: "Sitio oficial de Ramón Daza, candidato a la Alcaldía de Cochabamba. Conoce nuestra propuesta 'Clima Perfecto' para una ciudad que funciona.",
@@ -17,14 +17,17 @@ export const metadata: Metadata = {
   },
 };
 
+
+
 export default function Page() {
   return (
     <main className="min-h-screen bg-white">
       <Navbar />
       <Hero />
+      <NewsCarousel />
       <BioSummary />
       <ClimaPerfecto />
-      {/* Secciones adicionales como Noticias y Donaciones se pueden llamar aquí */}
+      {/* Secciones adicionales como Donaciones se pueden llamar aquí */}
       <section className="bg-orange-500 py-12 text-center text-white">
         <h2 className="text-3xl font-bold mb-4">Haz que el cambio suceda</h2>
         <p className="mb-6">Tu apoyo es fundamental para construir la Cochabamba del futuro.</p>
