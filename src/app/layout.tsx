@@ -13,6 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://ramondaza.bo'),
   title: {
     template: "%s | Ramón Daza - Alcalde Cochabamba 2026",
     default: "Ramón Daza | Alcalde Cochabamba 2026 - Clima Perfecto",

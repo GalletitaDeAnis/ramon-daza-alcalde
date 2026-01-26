@@ -54,7 +54,12 @@ export default function DonationsClient() {
 
     return (
         <section className="py-12 md:py-20 px-4 md:px-8 max-w-7xl mx-auto">
-            <div className="flex flex-col lg:flex-row gap-12 items-start opacity-0 animate-[fadeIn_0.5s_ease-out_forwards]">
+            <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5 }}
+                className="flex flex-col lg:flex-row gap-12 items-start"
+            >
 
                 {/* Left Column: Persuasion */}
                 <div className="lg:w-1/2 space-y-8">
@@ -119,8 +124,8 @@ export default function DonationsClient() {
                                             key={opt.value}
                                             onClick={() => setAmount(opt.value)}
                                             className={`py-3 px-2 rounded-xl text-sm font-bold border transition-all ${amount === opt.value
-                                                    ? 'bg-orange-500 text-white border-orange-500 shadow-md ring-2 ring-orange-200'
-                                                    : 'bg-white text-gray-600 border-gray-200 hover:border-orange-300 hover:bg-orange-50'
+                                                ? 'bg-orange-500 text-white border-orange-500 shadow-md ring-2 ring-orange-200'
+                                                : 'bg-white text-gray-600 border-gray-200 hover:border-orange-300 hover:bg-orange-50'
                                                 }`}
                                         >
                                             {opt.label}
@@ -254,8 +259,8 @@ export default function DonationsClient() {
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className={`inline-flex items-center gap-2 w-full justify-center text-white font-bold py-4 rounded-xl transition-all shadow-lg hover:shadow-orange-500/20 ${(!formData.name || !amount)
-                                            ? 'bg-gray-400 cursor-not-allowed'
-                                            : 'bg-gray-900 hover:bg-orange-600'
+                                        ? 'bg-gray-400 cursor-not-allowed'
+                                        : 'bg-gray-900 hover:bg-orange-600'
                                         }`}
                                 >
                                     Reportar Aporte en WhatsApp
@@ -274,7 +279,7 @@ export default function DonationsClient() {
                         </div>
                     </motion.div>
                 </div>
-            </div>
+            </motion.div>
         </section>
     );
 }

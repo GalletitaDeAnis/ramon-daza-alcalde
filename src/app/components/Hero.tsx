@@ -6,14 +6,15 @@ export default function Hero() {
     // Cambiamos bg-gray-50 por un degradado sutil o puedes añadir una imagen de fondo aquí
     <section className="relative overflow-hidden bg-gradient-to-b from-slate-50 to-gray-100 pt-20">
       {/* Opcional: Imagen de fondo con opacidad baja */}
-      <div className="absolute inset-0 z-0 opacity-5">
+      {/* Opcional: Imagen de fondo con opacidad baja */}
+      {/* <div className="absolute inset-0 z-0 opacity-5">
         <Image
-          src="/images/pattern-bg.png" // Una textura o foto muy suave de Cochabamba
+          src="/images/pattern-bg.png"
           alt="background"
           fill
           className="object-cover"
         />
-      </div>
+      </div> */}
 
       <div className="relative z-10 mx-auto flex max-w-7xl flex-col items-center px-6 pt-12 md:flex-row md:pt-20">
 
