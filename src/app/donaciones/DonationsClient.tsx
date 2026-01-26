@@ -10,7 +10,7 @@ export default function DonationsClient() {
     const [copiedField, setCopiedField] = useState<string | null>(null);
 
     // Form State
-    const [amount, setAmount] = useState<string>('20000');
+    const [amount, setAmount] = useState<string>('10');
     const [customAmount, setCustomAmount] = useState<string>('');
     const [formData, setFormData] = useState({
         name: '',
