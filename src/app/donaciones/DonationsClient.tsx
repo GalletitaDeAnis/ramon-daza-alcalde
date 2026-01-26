@@ -3,9 +3,10 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Copy, Check, ShieldCheck, Heart, Wallet, ArrowRight, QrCode, User, Mail, Phone, DollarSign } from 'lucide-react';
+import DonationCounter from './components/DonationCounter';
 
 export default function DonationsClient() {
-    const [activeTab, setActiveTab] = useState<'transfer' | 'qr'>('transfer');
+    const [activeTab, setActiveTab] = useState<'transfer' | 'qr'>('qr'); // Default to QR since transfer is disabled
     const [copiedField, setCopiedField] = useState<string | null>(null);
 
     // Form State
@@ -18,9 +19,9 @@ export default function DonationsClient() {
     });
 
     const amounts = [
-        { label: '$10.000', value: '10000' },
-        { label: '$20.000', value: '20000' },
-        { label: '$50.000', value: '50000' },
+        { label: 'Bs 10', value: '10' },
+        { label: 'Bs 50', value: '50' },
+        { label: 'Bs 100', value: '100' },
         { label: 'Otro', value: 'custom' },
     ];
 
@@ -45,11 +46,11 @@ export default function DonationsClient() {
 
     const getWhatsAppLink = () => {
         const finalAmount = amount === 'custom' ? customAmount : amount;
-        const formattedAmount = new Intl.NumberFormat('es-CL', { style: 'currency', currency: 'CLP' }).format(Number(finalAmount) || 0);
+        const formattedAmount = new Intl.NumberFormat('es-BO', { style: 'currency', currency: 'BOB' }).format(Number(finalAmount) || 0);
 
         const message = `Hola, mi nombre es ${formData.name || 'Anónimo'}. He realizado una donación de ${formattedAmount} a la campaña. Mis datos de contacto son: ${formData.email} / ${formData.phone}.`;
 
-        return `https://wa.me/56912345678?text=${encodeURIComponent(message)}`;
+        return `https://wa.me/59176900608?text=${encodeURIComponent(message)}`;
     };
 
     return (
@@ -79,6 +80,15 @@ export default function DonationsClient() {
                             Esta campaña no se financia con grandes grupos de poder, sino con el esfuerzo de ciudadanos comprometidos como tú.
                             Cada peso que donas se convierte en volantes, anuncios y visitas a los barrios que más nos necesitan.
                         </p>
+
+                        <div className="mb-8">
+                            {/* Temporary Dummy Data - Will be connected to DB later */}
+                            <DonationCounter
+                                currentAmount={0}
+                                targetAmount={10000}
+                                donorCount={0}
+                            />
+                        </div>
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col items-start gap-3">
@@ -139,7 +149,7 @@ export default function DonationsClient() {
                                         </div>
                                         <input
                                             type="number"
-                                            placeholder="Ingresa el monto (CLP)"
+                                            placeholder="Ingresa el monto (Bs)"
                                             className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition-all"
                                             value={customAmount}
                                             onChange={(e) => setCustomAmount(e.target.value)}
@@ -201,18 +211,18 @@ export default function DonationsClient() {
                                 <label className="block text-sm font-bold text-gray-700 mb-3">Método de Pago</label>
                                 <div className="flex bg-gray-100 p-1.5 rounded-xl mb-6">
                                     <button
-                                        onClick={() => setActiveTab('transfer')}
-                                        className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-lg text-sm font-bold transition-all ${activeTab === 'transfer' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}
+                                        disabled
+                                        className="flex-1 flex items-center justify-center gap-2 py-3 rounded-lg text-sm font-bold text-gray-400 bg-gray-100 cursor-not-allowed opacity-50"
                                     >
                                         <Wallet size={18} />
-                                        Transferencia
+                                        Transferencia (Pronto)
                                     </button>
                                     <button
                                         onClick={() => setActiveTab('qr')}
-                                        className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-lg text-sm font-bold transition-all ${activeTab === 'qr' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}
+                                        className="flex-1 flex items-center justify-center gap-2 py-3 rounded-lg text-sm font-bold bg-white text-gray-900 shadow-sm transition-all"
                                     >
                                         <QrCode size={18} />
-                                        QR / Digital
+                                        QR / Pago Fácil
                                     </button>
                                 </div>
 
@@ -239,15 +249,18 @@ export default function DonationsClient() {
                                 {activeTab === 'qr' && (
                                     <div className="flex flex-col items-center justify-center py-4 animate-[fadeIn_0.3s_ease-out]">
                                         <div className="bg-white border-2 border-gray-900 p-3 rounded-xl shadow-lg mb-4">
-                                            <div className="w-48 h-48 bg-gray-100 rounded-lg flex items-center justify-center relative overflow-hidden">
-                                                <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(#000 2px, transparent 2px)', backgroundSize: '16px 16px' }}></div>
-                                                <div className="text-center p-4">
-                                                    <QrCode size={48} className="mx-auto text-gray-300 mb-2" />
-                                                    <span className="text-gray-400 font-medium text-xs">QR de Pago Aquí</span>
-                                                </div>
+                                            <div className="w-56 h-auto bg-white rounded-lg flex items-center justify-center overflow-hidden">
+                                                {/* Requires the image to be in public/images/ */}
+                                                <img
+                                                    src="/images/qr-bcp-ramon-daza-donacion.jpeg"
+                                                    alt="QR Banco Ramón Daza"
+                                                    className="w-full h-full object-contain"
+                                                />
                                             </div>
                                         </div>
-                                        <p className="text-gray-600 font-medium text-sm">Escanea desde tu App Bancaria</p>
+                                        <p className="text-gray-600 font-medium text-sm text-center">
+                                            Escanea este QR desde tu App del Banco (BCP, BNB, Mercantil, etc.)
+                                        </p>
                                     </div>
                                 )}
                             </div>
